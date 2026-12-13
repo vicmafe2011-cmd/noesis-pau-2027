@@ -1,7 +1,10 @@
+import { PCE_PROFILE, PCE_PROFILE_ID } from "./pceUned.js";
+
 export const DEFAULT_PROFILE_ID = "valenciana-2026";
 export const TARGET_PAU_YEAR = 2027;
 
 export const PAU_PROFILES = {
+  [PCE_PROFILE_ID]: PCE_PROFILE,
   "valenciana-2026": {
     id: "valenciana-2026",
     shortLabel: "Comunitat Valenciana",
@@ -397,3 +400,4 @@ export function createEmptyResponses(criteria) {
 export function getMaximumScore(criteria) {
   return criteria.reduce((total, criterion) => total + criterion.max, 0);
 }
+

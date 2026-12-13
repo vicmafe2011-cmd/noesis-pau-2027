@@ -52,6 +52,7 @@ import {
   getProfile,
 } from "./data/pauProfiles.js";
 import { countWords, evaluateResponses, normalizeText } from "./lib/evaluation.js";
+import PceExam from "./PceExam.jsx";
 
 function Card({ children, className = "" }) {
   return <div className={`rounded-3xl border border-white/70 bg-white shadow-xl shadow-slate-200/60 ${className}`}>{children}</div>;
@@ -461,11 +462,11 @@ export default function AppV2() {
               <p className="mt-1 text-sm text-slate-600">{profile.summary} Duración de referencia: {profile.durationSeconds / 60} minutos.</p>
               <p className={`mt-2 inline-flex rounded-xl border px-3 py-1.5 text-xs font-semibold ${profile.isOfficial ? "border-emerald-200 bg-emerald-50 text-emerald-900" : "border-amber-200 bg-amber-50 text-amber-900"}`}>{profile.status}</p>
               <a href={profile.officialUrl} target="_blank" rel="noreferrer" className="mt-2 inline-flex items-center text-sm font-semibold text-indigo-700 hover:underline">
-                {profile.isOfficial ? "Consultar modelo oficial" : "Consultar modelo oficial de referencia"} ({profile.sourceYear}) <ExternalLink className="ml-1 h-4 w-4" />
+                {profile.officialLinkLabel || (profile.isOfficial ? "Consultar modelo oficial" : "Consultar modelo oficial de referencia")} ({profile.sourceYear}) <ExternalLink className="ml-1 h-4 w-4" />
               </a>
             </div>
             <label className="min-w-72 text-sm font-semibold text-slate-700">
-              Comunidad / perfil
+              Prueba / comunidad / perfil
               <select value={profileId} onChange={(event) => handleProfileChange(event.target.value)} className="mt-1 block w-full rounded-2xl border border-slate-300 bg-white px-4 py-3 font-semibold outline-none focus:border-indigo-600">
                 {Object.values(PAU_PROFILES).map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}
               </select>
@@ -682,7 +683,19 @@ export default function AppV2() {
             </motion.section>
           )}
 
-          {tab === "examen" && (
+          {tab === "examen" && profile.examMode === "pce" && (
+            <PceExam onComplete={(result, modelLabel) => {
+              gainXP(result.total * 10);
+              setHistory((previous) => [{
+                id: Date.now(), type: "Simulacro", title: modelLabel,
+                author: result.selectedText.philosopher, score: result.total,
+                maxScore: result.maximum, percentage: result.percentage,
+                profile: profile.shortLabel, skills: result.skills, date: formatDate(),
+              }, ...previous].slice(0, 30));
+            }} />
+          )}
+
+          {tab === "examen" && profile.examMode !== "pce" && (
             <motion.section key="examen" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} className="grid gap-5 xl:grid-cols-[1fr_390px]">
               <Card><div className="p-6">
                 <div className="flex flex-wrap items-start justify-between gap-3"><div><p className="text-sm font-bold text-indigo-700">{profile.label}</p><h2 className="flex items-center text-2xl font-black"><ClipboardCheck className="mr-2 h-6 w-6" />Simulacro completo</h2></div><Badge className={examTime < 600 ? "text-red-700" : ""}><Timer className="mr-1 h-4 w-4" />{minutes}:{seconds.toString().padStart(2, "0")}</Badge></div>
@@ -708,3 +721,4 @@ export default function AppV2() {
     </div>
   );
 }
+

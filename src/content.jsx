@@ -2,6 +2,7 @@
 import { motion } from "framer-motion";
 import { AlertTriangle, Award, Lightbulb } from "lucide-react";
 import { countWords } from "./lib/evaluation.js";
+import { PCE_TEXTS } from "./data/pceUned.js";
 
 function Badge({ children }) {
   return <span className="rounded-full bg-white/70 px-3 py-1 text-xs font-medium text-slate-700 shadow-sm">{children}</span>;
@@ -10,7 +11,7 @@ function Badge({ children }) {
 function ProgressBar({ value }) {
   return (
     <div className="h-3 w-full rounded-full bg-slate-200">
-      <motion.div className="h-3 rounded-full bg-slate-900" initial={{ width: 0 }} animate={{ width: `${Math.min(value, 100)}%` }} />
+      <motion.div className="h-3 rounded-full bg-slate-900" initial={{ width: 0 }} animate={{ width: `${Math.max(0, Math.min(value, 100))}%` }} />
     </div>
   );
 }
@@ -347,7 +348,7 @@ const comparisonByAuthor = {
   "Jean-Paul Sartre": "Beauvoir comparte la libertad existencial y desarrolla su dimensión ética, social y feminista.",
 };
 
-export const texts = baseTexts.map((text) => ({
+export const texts = [...baseTexts, ...PCE_TEXTS].map((text) => ({
   ...text,
   sourceType: "Adaptación didáctica",
   period: periodByAuthor[text.philosopher] || "Historia de la filosofía",
@@ -488,3 +489,4 @@ export function nextActivityStreak(previousStreak) {
   localStorage.setItem("lastActivityDate", today);
   return next;
 }
+

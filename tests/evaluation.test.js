@@ -15,9 +15,9 @@ const selectedText = {
   comparison: "Aristóteles critica que las Ideas estén separadas de las sustancias concretas.",
 };
 
-test("los perfiles de referencia suman 4 puntos en comentario y 10 en examen", () => {
+test("los perfiles suman su máximo de comentario y 10 puntos en examen", () => {
   for (const profile of Object.values(PAU_PROFILES)) {
-    assert.equal(getMaximumScore(profile.commentCriteria), 4);
+    assert.equal(getMaximumScore(profile.commentCriteria), profile.examMode === "pce" ? 6 : 4);
     assert.equal(getMaximumScore(profile.examCriteria), 10);
     assert.equal(profile.durationSeconds, 90 * 60);
     assert.equal(profile.targetYear, 2027);
@@ -101,3 +101,4 @@ test("un texto largo pero ajeno al fragmento no aprueba el comentario", () => {
 test("el contador de palabras ignora espacios repetidos y líneas vacías", () => {
   assert.equal(countWords("  Idea   de Bien\n\n y educación "), 5);
 });
+
