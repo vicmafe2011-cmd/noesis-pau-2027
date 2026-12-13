@@ -489,4 +489,3 @@ export function nextActivityStreak(previousStreak) {
   localStorage.setItem("lastActivityDate", today);
   return next;
 }
-

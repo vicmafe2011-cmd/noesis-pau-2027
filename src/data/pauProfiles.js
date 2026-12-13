@@ -400,4 +400,3 @@ export function createEmptyResponses(criteria) {
 export function getMaximumScore(criteria) {
   return criteria.reduce((total, criterion) => total + criterion.max, 0);
 }
-

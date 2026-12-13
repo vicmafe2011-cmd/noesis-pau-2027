@@ -101,4 +101,3 @@ test("un texto largo pero ajeno al fragmento no aprueba el comentario", () => {
 test("el contador de palabras ignora espacios repetidos y líneas vacías", () => {
   assert.equal(countWords("  Idea   de Bien\n\n y educación "), 5);
 });
-
